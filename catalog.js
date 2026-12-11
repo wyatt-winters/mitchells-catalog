@@ -15,6 +15,7 @@ var __MFC_BASE=(function(){var c=document.currentScript;var u=c&&c.src?c.src:'';
   var LANG = HOST.getAttribute("data-lang")||"";               /* "", "en" or "es" ("" = auto from URL) */
   /* ========================= */
   var BASE = window.__MFC_BASE_OVERRIDE || __MFC_BASE;
+  var MIRROR = "https://cdn.jsdelivr.net/gh/wyatt-winters/mitchells-catalog@main/";  /* backup CDN, separate company from Vercel */
   var PAGE = 24;
   var STORES = { midland:{name:"Midland",tel:"+14325205590",disp:"(432) 520-5590"}, bigspring:{name:"Big Spring",tel:"+14322678491",disp:"(432) 267-8491"} };
 
@@ -73,9 +74,9 @@ var __MFC_BASE=(function(){var c=document.currentScript;var u=c&&c.src?c.src:'';
   var V = "", META = null, cache = {};
   function getJSON(path){
     if(cache[path]) return cache[path];
-    var url = BASE+"data/"+path+(V?"?v="+V:"");
-    var go = function(){ return fetch(url).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); };
-    var p = go().catch(function(){ return new Promise(function(r){setTimeout(r,800)}).then(go); });
+    var q = V?"?v="+V:"";
+    var go = function(b){ return fetch(b+"data/"+path+q).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }); };
+    var p = go(BASE).catch(function(){ return go(MIRROR); }).catch(function(){ return new Promise(function(r){setTimeout(r,1200)}).then(function(){ return go(BASE); }).catch(function(){ return go(MIRROR); }); });
     cache[path] = p; p.catch(function(){ delete cache[path]; });
     return p;
   }
@@ -186,6 +187,7 @@ var __MFC_BASE=(function(){var c=document.currentScript;var u=c&&c.src?c.src:'';
       (img?'<img loading="lazy" decoding="async" src="'+esc(img)+'" alt="'+esc(p.name)+'" referrerpolicy="no-referrer">':'<span class="mfc-ph">'+esc(p.type||"Mitchell's")+'</span>')+
       '</div><div class="mfc-body"><span class="mfc-brand">'+esc(p.brand)+'</span><span class="mfc-name">'+esc(p.name)+'</span><span class="mfc-type">'+esc(p.type?typeLabel(p.type,p.category):"")+'</span><span class="mfc-price">'+priceHtml(p)+'</span></div></button>';
   }
+  root.addEventListener("error",function(e){ var t=e.target; if(t.tagName==="IMG" && t.src.indexOf(BASE+"logos/")===0){ t.src=MIRROR+t.src.slice(BASE.length); } },true);
   grid.addEventListener("error",function(e){ var t=e.target; if(t.tagName==="IMG" && !t.dataset.f){ t.dataset.f=1; var ph=document.createElement("span"); ph.className="mfc-ph"; ph.textContent="Mitchell's"; t.replaceWith(ph);} },true);
   grid.addEventListener("click",function(e){ var c=e.target.closest(".mfc-card"); if(!c) return; var id=c.getAttribute("data-id"); var p=state.items.filter(function(x){return x.id===id})[0]; openItem(id,p,true); });
 
