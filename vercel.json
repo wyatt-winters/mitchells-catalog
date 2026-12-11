@@ -1,0 +1,10 @@
+{
+  "cleanUrls": false,
+  "headers": [
+    {"source": "/(.*)", "headers": [{"key": "Access-Control-Allow-Origin", "value": "*"}]},
+    {"source": "/catalog.js", "headers": [{"key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=86400"}]},
+    {"source": "/data/meta.json", "headers": [{"key": "Cache-Control", "value": "public, max-age=300, stale-while-revalidate=86400"}]},
+    {"source": "/data/(idx|txt|head|p)/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=604800"}]},
+    {"source": "/logos/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800, immutable"}]}
+  ]
+}
