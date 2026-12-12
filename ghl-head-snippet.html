@@ -1,0 +1,12 @@
+<!-- Mitchell's catalog: static, no database. Source: github.com/wyatt-winters/mitchells-catalog -->
+<script>
+(function(){
+  /* block the old Supabase catalog loader so pages never depend on the database */
+  var f=window.fetch; if(f&&!f.__mfc){ var g=function(u){ var s=String(u&&u.url||u||""); if(/supabase\.co\/rest\/v1\/(mf_assets|rpc\/mf_|mf_products)/.test(s)) return Promise.reject(new Error("mfc: static catalog in use")); return f.apply(this,arguments); }; g.__mfc=1; window.fetch=g; }
+  var P="https://wyatt-winters.github.io/mitchells-catalog/catalog.js", M="https://cdn.jsdelivr.net/gh/wyatt-winters/mitchells-catalog@main/catalog.js", done=false;
+  function add(src,fb){ var s=document.createElement("script"); s.src=src; if(fb) s.onerror=function(){ add(fb); }; document.body.appendChild(s); }
+  function go(){ if(done||!document.querySelector("[data-mf-catalog]")) return false; done=true; add(P,M); return true; }
+  function watch(){ if(go()) return; var mo=new MutationObserver(function(){ if(go()) mo.disconnect(); }); mo.observe(document.documentElement,{childList:true,subtree:true}); setTimeout(function(){ mo.disconnect(); },30000); }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",watch); else watch();
+})();
+</script>
