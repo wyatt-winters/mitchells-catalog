@@ -1,5 +1,5 @@
 /* Mitchell's Furniture catalog embed - fully static (no database at runtime) */
-var __MFC_BASE=(function(){var c=document.currentScript;var u=c&&c.src?c.src:'';return u?u.replace(/[^\/]*$/,''):'https://mitchells-catalog.vercel.app/';})();
+var __MFC_BASE=(function(){var c=document.currentScript;var u=c&&c.src?c.src:'';return u?u.replace(/[^\/]*$/,''):'https://wyatt-winters.github.io/mitchells-catalog/';})();
 (function(){
   var HOST=document.querySelector("[data-mf-catalog]"); if(!HOST||document.getElementById("mfc-root")) return;
   var head=document.head;

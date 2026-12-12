@@ -1,6 +1,6 @@
 # Mitchell's Furniture catalog (static)
 
-Everything the catalog on mitchellsfurniture.com needs is a plain file in this repo, served by Vercel.
+Everything the catalog on mitchellsfurniture.com needs is a plain file in this repo, served by GitHub Pages (main) with jsDelivr as an automatic backup.
 No database is called when a shopper uses the catalog — search, filters, sort and product pages all run in the browser.
 
 - `catalog.js` — the embed. Each GHL catalog page has: `<div data-mf-catalog data-category="..."></div><script src="https://<host>/catalog.js"></script>`
